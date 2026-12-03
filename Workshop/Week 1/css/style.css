@@ -232,3 +232,9 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; font-s
   .footer-grid { grid-template-columns: 1fr; gap: 1rem; }
   .layout { padding: 0 1rem; margin: 1rem auto; }
 }
+
+/* ---------- Week 2 additions ---------- */
+.sub-heading { margin: 2rem 0 0.8rem; color: var(--primary-dark); font-size: 1.3rem; }
+.glance { margin: 0 0 1rem 1.2rem; }
+.glance li { margin-bottom: 0.25rem; }
+.total-time { color: var(--primary-dark); }

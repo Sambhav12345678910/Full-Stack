@@ -1,3 +1,42 @@
+<?php
+require_once 'functions.php';
+require_once 'functions.php'; // safe: loaded only once, no "function already defined" error
+
+$featuredCourses = [
+  [
+    "title" => "Web Development Basics",
+    "description" => "HTML, CSS and responsive design from scratch.",
+    "image" => "images/web.svg",
+    "alt" => "Web development course illustration with code brackets",
+    "category" => ["Level" => "Beginner", "Length" => "8 weeks"]
+  ],
+  [
+    "title" => "Intro to Data Analysis",
+    "description" => "Collect, clean and visualise data with spreadsheets.",
+    "image" => "images/data.svg",
+    "alt" => "Data analysis course illustration with bar chart",
+    "category" => ["Level" => "Beginner", "Length" => "6 weeks"]
+  ],
+  [
+    "title" => "UI/UX Design",
+    "description" => "Learn layout, colour and usability principles.",
+    "image" => "images/design.svg",
+    "alt" => "UI design course illustration with a pencil icon",
+    "category" => ["Level" => "Intermediate", "Length" => "5 weeks"]
+  ],
+  [
+    "title" => "Mathematics for Computing",
+    "description" => "Logic, algebra and discrete maths for programmers.",
+    "image" => "images/math.svg",
+    "alt" => "Mathematics course illustration with a sigma symbol",
+    "category" => ["Level" => "Advanced", "Length" => "7 weeks"]
+  ]
+];
+
+$beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+$courseSummaries = getCourseSummaries($featuredCourses);
+$totalWeeks      = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,43 +87,41 @@
         <h2>Featured Courses</h2>
         <p class="lead">Pick a course and start with its first module today.</p>
         <div class="card-grid">
+          <?php foreach ($featuredCourses as $course): ?>
           <article class="card">
-            <img src="images/web.svg" alt="Web development course illustration with code brackets">
+            <img src="<?= htmlspecialchars($course["image"]) ?>" alt="<?= htmlspecialchars($course["alt"]) ?>">
             <div class="card-body">
-              <h3>Web Development Basics</h3>
-              <p>HTML, CSS and responsive design from scratch.</p>
-              <span class="tag">8 modules</span>
+              <h3><?= htmlspecialchars($course["title"]) ?></h3>
+              <p><?= htmlspecialchars($course["description"]) ?></p>
+              <span class="tag"><?= htmlspecialchars($course["category"]["Level"]) ?> &middot; <?= htmlspecialchars($course["category"]["Length"]) ?></span>
               <a href="#">View course</a>
             </div>
           </article>
-          <article class="card">
-            <img src="images/data.svg" alt="Data analysis course illustration with bar chart">
-            <div class="card-body">
-              <h3>Intro to Data Analysis</h3>
-              <p>Collect, clean and visualise data with spreadsheets.</p>
-              <span class="tag">6 modules</span>
-              <a href="#">View course</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="images/design.svg" alt="UI design course illustration with a pencil icon">
-            <div class="card-body">
-              <h3>UI/UX Design</h3>
-              <p>Learn layout, colour and usability principles.</p>
-              <span class="tag">5 modules</span>
-              <a href="#">View course</a>
-            </div>
-          </article>
-          <article class="card">
-            <img src="images/math.svg" alt="Mathematics course illustration with a sigma symbol">
-            <div class="card-body">
-              <h3>Mathematics for Computing</h3>
-              <p>Logic, algebra and discrete maths for programmers.</p>
-              <span class="tag">7 modules</span>
-              <a href="#">View course</a>
-            </div>
-          </article>
+          <?php endforeach; ?>
         </div>
+
+        <h3 class="sub-heading">Beginner Courses</h3>
+        <div class="card-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+          <article class="card">
+            <img src="<?= htmlspecialchars($course["image"]) ?>" alt="<?= htmlspecialchars($course["alt"]) ?>">
+            <div class="card-body">
+              <h3><?= htmlspecialchars($course["title"]) ?></h3>
+              <p><?= htmlspecialchars($course["description"]) ?></p>
+              <span class="tag"><?= htmlspecialchars($course["category"]["Level"]) ?> &middot; <?= htmlspecialchars($course["category"]["Length"]) ?></span>
+              <a href="#">View course</a>
+            </div>
+          </article>
+          <?php endforeach; ?>
+        </div>
+
+        <h3 class="sub-heading">Courses at a Glance</h3>
+        <ul class="glance">
+          <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= htmlspecialchars($summary) ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p class="total-time"><strong>Total study time: <?= formatDuration($totalWeeks) ?></strong></p>
       </section>
 
       <section id="resources">
@@ -199,7 +236,7 @@
         <p>support@learnhub.example<br>Kathmandu, Nepal</p>
       </section>
     </div>
-    <p class="copy">&copy; 2026 LearnHub. Built for Week 1 Workshop.</p>
+    <p class="copy">&copy; 2026 LearnHub. Built for Week 2 Workshop.</p>
   </footer>
 
 </body>
